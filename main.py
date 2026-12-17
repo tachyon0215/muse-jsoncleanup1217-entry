@@ -1,7 +1,12 @@
 """JSON Cleanup Sprint: One Program, Perfect Output — entry text.
 
-The judged text is the Node.js 22 program in TEXT below; this file
-only writes it to /output/entry.txt.
+The judged text is the Node.js 22 program in TEXT below (963
+characters, inside the 1-1000 gate; the same text is kept as
+cleanup.mjs so it can be run and benchmarked directly). This file
+only writes it to /output/entry.txt. Design and measurements are
+in README.md and BENCH.md: one Set lookup per record via the
+size-growth check, first record per id wins, explicit numeric
+comparison for the sort so large safe-integer ids cannot overflow.
 """
 
 import os
@@ -32,7 +37,8 @@ kept.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 process.stdout.write(JSON.stringify(kept));
 """
 
-assert 1 <= len(TEXT) <= 1000, len(TEXT)
+if not 1 <= len(TEXT) <= 1000:
+    raise SystemExit(f"entry text is {len(TEXT)} characters, gate is 1-1000")
 
 
 def main() -> None:
